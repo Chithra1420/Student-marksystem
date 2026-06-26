@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Mark System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+    padding:20px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:20px;
+}
+
+.main{
+    display:flex;
+    gap:20px;
+}
+
+.form-box{
+    width:35%;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,.2);
+}
+
+.form-box h2{
+    text-align:center;
+    color:green;
+    margin-bottom:20px;
+}
+
+.form-box input,
+.form-box select{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.table-box{
+    width:65%;
+    overflow:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,.2);
+}
+
+.table-box h2{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#cfe2ff;
+    padding:10px;
+    border:1px solid #999;
+}
+
+table td{
+    text-align:center;
+    padding:10px;
+    border:1px solid #999;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Student Mark System</h1>
+
+<div class="main">
+
+<div class="form-box">
+
+<h2>Student Details</h2>
+
+<input type="text" id="name" placeholder="Enter Student Name">
+
+<input type="text" id="roll" placeholder="Enter Roll Number">
+
+<select id="sub1">
+<option value="">Select Subject 1</option>
+<option>English</option>
+<option>Tamil</option>
+<option>Maths</option>
+<option>Science</option>
+<option>Social</option>
+</select>
+
+<input type="number" id="mark1" placeholder="Enter Mark 1">
+
+<select id="sub2">
+<option value="">Select Subject 2</option>
+<option>English</option>
+<option>Tamil</option>
+<option>Maths</option>
+<option>Science</option>
+<option>Social</option>
+</select>
+
+<input type="number" id="mark2" placeholder="Enter Mark 2">
+
+<select id="sub3">
+<option value="">Select Subject 3</option>
+<option>English</option>
+<option>Tamil</option>
+<option>Maths</option>
+<option>Science</option>
+<option>Social</option>
+</select>
+
+<input type="number" id="mark3" placeholder="Enter Mark 3">
+
+<select id="sub4">
+<option value="">Select Subject 4</option>
+<option>English</option>
+<option>Tamil</option>
+<option>Maths</option>
+<option>Science</option>
+<option>Social</option>
+</select>
+
+<input type="number" id="mark4" placeholder="Enter Mark 4">
+
+<select id="sub5">
+<option value="">Select Subject 5</option>
+<option>English</option>
+<option>Tamil</option>
+<option>Maths</option>
+<option>Science</option>
+<option>Social</option>
+</select>
+
+<input type="number" id="mark5" placeholder="Enter Mark 5">
+
+<button onclick="addStudent()">Submit</button>
+
+</div>
+
+<div class="table-box">
+
+<h2>Student Mark List</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>S.No</th>
+<th>Name</th>
+<th>Roll No</th>
+
+<th>Sub 1</th>
+<th>Mark 1</th>
+
+<th>Sub 2</th>
+<th>Mark 2</th>
+
+<th>Sub 3</th>
+<th>Mark 3</th>
+
+<th>Sub 4</th>
+<th>Mark 4</th>
+
+<th>Sub 5</th>
+<th>Mark 5</th>
+
+<th>Total</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let count = 1;
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+
+let sub1=document.getElementById("sub1").value;
+let mark1=Number(document.getElementById("mark1").value);
+
+let sub2=document.getElementById("sub2").value;
+let mark2=Number(document.getElementById("mark2").value);
+
+let sub3=document.getElementById("sub3").value;
+let mark3=Number(document.getElementById("mark3").value);
+
+let sub4=document.getElementById("sub4").value;
+let mark4=Number(document.getElementById("mark4").value);
+
+let sub5=document.getElementById("sub5").value;
+let mark5=Number(document.getElementById("mark5").value);
+
+if(name=="" || roll=="" || sub1=="" || sub2=="" || sub3=="" || sub4=="" || sub5=="" ||
+mark1=="" || mark2=="" || mark3=="" || mark4=="" || mark5=="")
+{
+alert("Please fill all fields");
+return;
+}
+
+let total=mark1+mark2+mark3+mark4+mark5;
+
+let table=document.getElementById("studentTable");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=count++;
+row.insertCell(1).innerHTML=name;
+row.insertCell(2).innerHTML=roll;
+
+row.insertCell(3).innerHTML=sub1;
+row.insertCell(4).innerHTML=mark1;
+
+row.insertCell(5).innerHTML=sub2;
+row.insertCell(6).innerHTML=mark2;
+
+row.insertCell(7).innerHTML=sub3;
+row.insertCell(8).innerHTML=mark3;
+
+row.insertCell(9).innerHTML=sub4;
+row.insertCell(10).innerHTML=mark4;
+
+row.insertCell(11).innerHTML=sub5;
+row.insertCell(12).innerHTML=mark5;
+
+row.insertCell(13).innerHTML=total;
+
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+
+document.getElementById("sub1").selectedIndex=0;
+document.getElementById("sub2").selectedIndex=0;
+document.getElementById("sub3").selectedIndex=0;
+document.getElementById("sub4").selectedIndex=0;
+document.getElementById("sub5").selectedIndex=0;
+
+document.getElementById("mark1").value="";
+document.getElementById("mark2").value="";
+document.getElementById("mark3").value="";
+document.getElementById("mark4").value="";
+document.getElementById("mark5").value="";
+
+}
+
+</script>
+
+</body>
+</html>
